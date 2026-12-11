@@ -43,7 +43,17 @@ Review date: November 19, 2026. The local email index ends October 24, 2025; tar
 
 The language review describes Kytt's actions and responsibilities directly while preserving shared credit. Developing a method, coordinating a field campaign, teaching a course and contributing specialist advice are described according to the work actually documented. Funding decisions remain distinct from completed research, and team participation does not imply a successful flight or competition result.
 
-Raw email, private document URLs, personnel appraisals, internal source IDs, contact details and private evidence exports are excluded. No analytics, tracking, external scripts or third-party fonts are loaded.
+Raw email, private document URLs, personnel appraisals, internal source IDs, contact details and private evidence exports are excluded. No third-party fonts or embedded media players are loaded. The only external runtime script is Cloudflare Web Analytics on the published career timeline.
+
+## Analytics
+
+Cloudflare Web Analytics measures aggregate visits, page views, country/device/referrer information and loading performance. The public site tag is shared with Kytt's other Pages projects; use the dashboard's Path filter for `/career-timeline/`. It does not provide custom-event tracking or identify individual readers. Cloudflare documents that query strings are not logged; this is not a claim that URL parameters can never appear in transmitted requests.
+
+`assets/analytics.js` loads the official module only on the production HTTPS hostname and career-timeline homepage. Local previews, other project paths, automated browsers, Do Not Track and Global Privacy Control preferences, and visits with `?analytics=off` do not load it. Milestone fragments and ordinary filter/query links remain usable. The build preserves exactly one local loader and copies it into the explicit deployment artifact. The dashboard token in the loader is a public site identifier; no Cloudflare account API key is stored.
+
+Run `python tools/check_analytics.py --output test-results/analytics.json` to exercise the loader against intercepted production-host pages with a stubbed analytics module. The checks do not send real analytics beacons.
+
+Provider references: [setup](https://developers.cloudflare.com/web-analytics/get-started/), [metrics](https://developers.cloudflare.com/web-analytics/data-metrics/), and [FAQ](https://developers.cloudflare.com/web-analytics/faq/).
 
 ## Photos and multimedia
 

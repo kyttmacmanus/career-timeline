@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content/milestones.json"
-ASSETS = ("style.css", "app.js", "milestones.js", "favicon.svg")
+ASSETS = ("style.css", "app.js", "milestones.js", "favicon.svg", "analytics.js")
 LICENSE_NOTICES = ("assets/licenses/sedacr-MIT.txt",)
 PRIVATE_HOSTS = {"mail.google.com", "docs.google.com", "drive.google.com", "localhost", "127.0.0.1"}
 IMAGE_RIGHTS = {"institutional_archive_approved", "author_owned", "cc_by", "cc_by_sa", "public_domain", "permission_granted", "license_permits_reuse"}
@@ -139,6 +139,10 @@ def main():
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     metadata = runpy.run_path(str(ROOT / "tools/site_metadata.py"))
     page = metadata["apply_metadata"](page, data, ROOT)
+    # Rebuild this single local loader tag so future publication retains analytics.
+    page = re.sub(r'\s*<!-- PROJECT_ANALYTICS_START -->.*?<!-- PROJECT_ANALYTICS_END -->', '', page, flags=re.S)
+    page = page.replace('</head>', '  <!-- PROJECT_ANALYTICS_START --><script defer src="assets/analytics.js?v=20261211"></script><!-- PROJECT_ANALYTICS_END -->\n</head>')
+    assert page.count('src="assets/analytics.js?v=20261211"') == 1, 'The page must load analytics once'
     page = re.sub(r'(<dd id="milestone-total">).*?(</dd>)', lambda m: m[1] + str(summary["milestones"]) + m[2], page)
     page = re.sub(r'(<dd id="year-span">).*?(</dd>)', lambda m: m[1] + summary["first_year"] + "\u2013" + summary["last_year"] + m[2], page)
     reviewed = date.fromisoformat(data["updated"])
